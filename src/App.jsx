@@ -1,14 +1,28 @@
-import './App.css'
-import Header from './components/Header'
-import Footer from './components/Footer'
+import { useEffect } from "react";
+import Header from "./components/Header";
+import Home from "./components/Home";
+import Footer from "./components/Footer";
+
+let templateLoaded = false;
+
 function App() {
+  useEffect(() => {
+    if (templateLoaded) return;
+    templateLoaded = true;
+
+    const script = document.createElement("script");
+    script.src = "/js/main.js";
+    script.async = false;
+    document.body.appendChild(script);
+  }, []);
 
   return (
     <>
-      <Header/>
-      <Footer/>
+      <Header />
+      <Home />
+      <Footer />
     </>
-  )
-}
+  );
+} // ← this closing brace was missing
 
-export default App
+export default App;
