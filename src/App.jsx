@@ -1,13 +1,15 @@
 import { useEffect } from "react";
+import {BrowserRouter, Routes, Route} from "react-router-dom";
 import Header from "./components/Header";
 import Home from "./components/Home";
 import Footer from "./components/Footer";
+import Courses from "./components/Courses";
 
 let templateLoaded = false;
 
 function App() {
   useEffect(() => {
-    if (templateLoaded) return;
+    if (templateLoaded) return
     templateLoaded = true;
 
     const script = document.createElement("script");
@@ -18,9 +20,14 @@ function App() {
 
   return (
     <>
-      <Header />
-      <Home />
-      <Footer />
+      <BrowserRouter>
+        <Header />
+          <Routes>
+            <Route path='' element={<Home/>}/>
+            <Route path='/Courses' element={<Courses/>}/>
+          </Routes>
+        <Footer />
+      </BrowserRouter>
     </>
   );
 } // ← this closing brace was missing

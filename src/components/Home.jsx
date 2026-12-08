@@ -88,6 +88,72 @@ function Home() {
     </div>
   </section>
   {/* about-area-end */}
+  {/* featured-courses-area */}          
+  <section id="courses" className="courses-area fix">
+    <div className="container-fluid">
+      <div className="row">   
+        <div className="col-lg-12">
+          <div className="section-title center-align text-center mb-50">
+            <h5>Best Courses</h5>
+            <h2>
+              Featured Courses
+            </h2>
+          </div>
+        </div>
+      </div>
+      <div className="row">
+        <div className="col-lg-12 col-md-12">
+          <div className="featured-courses-active">
+            <div className="box-courses">
+              <a href="courses-details.html"><img src="img/featured-courses/courses-img1.png" alt="courses-img1" /></a>
+              <div className="text">
+                <h5>3 Years</h5>
+                <h3><a href="courses-details.html">Civil Engeering</a></h3>
+              </div>
+            </div>
+            <div className="box-courses">
+              <a href="courses-details.html"> <img src="img/featured-courses/courses-img2.png" alt="courses-img1" /></a>
+              <div className="text">
+                <h5>3 Years</h5>
+                <h3><a href="courses-details.html">Civil Engeering</a></h3>
+              </div>
+            </div>
+            <div className="box-courses">
+              <a href="courses-details.html"> <img src="img/featured-courses/courses-img3.png" alt="courses-img1" /></a>
+              <div className="text">
+                <h5>3 Years</h5>
+                <h3><a href="courses-details.html">Civil Engeering</a></h3>
+              </div>
+            </div>
+            <div className="box-courses">
+              <a href="courses-details.html"> <img src="img/featured-courses/courses-img4.png" alt="courses-img1" /></a>
+              <div className="text">
+                <h5>3 Years</h5>
+                <h3><a href="courses-details.html">Civil Engeering</a></h3>
+              </div>
+            </div>
+            <div className="box-courses">
+              <a href="courses-details.html"><img src="img/featured-courses/courses-img5.png" alt="courses-img1" /></a>
+              <div className="text">
+                <h5>3 Years</h5>
+                <h3><a href="courses-details.html">Civil Engeering</a></h3>
+              </div>
+            </div>
+            <div className="box-courses">
+              <a href="courses-details.html"><img src="img/featured-courses/courses-img1.png" alt="courses-img1" /></a>
+              <div className="text">
+                <h5>3 Years</h5>
+                <h3><a href="courses-details.html">Civil Engeering</a></h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {/* featured-courses-area-end */}
+
+
   {/* vedio-area */}          
   <section id="vedio" className="vedio-area pt-120 pb-90 fix" style={{backgroundImage: 'url(img/video/vedio-bg.png)', backgroundRepeat: 'no-repeat'}}>
     <div className="container">
@@ -201,70 +267,6 @@ function Home() {
     </div>
   </section>
   {/* services-area-end */}
-  {/* featured-courses-area */}          
-  <section id="courses" className="courses-area fix">
-    <div className="container-fluid">
-      <div className="row">   
-        <div className="col-lg-12">
-          <div className="section-title center-align text-center mb-50">
-            <h5>Best Courses</h5>
-            <h2>
-              Featured Courses
-            </h2>
-          </div>
-        </div>
-      </div>
-      <div className="row">
-        <div className="col-lg-12 col-md-12">
-          <div className="featured-courses-active">
-            <div className="box-courses">
-              <a href="courses-details.html"><img src="img/featured-courses/courses-img1.png" alt="courses-img1" /></a>
-              <div className="text">
-                <h5>3 Years</h5>
-                <h3><a href="courses-details.html">Civil Engeering</a></h3>
-              </div>
-            </div>
-            <div className="box-courses">
-              <a href="courses-details.html"> <img src="img/featured-courses/courses-img2.png" alt="courses-img1" /></a>
-              <div className="text">
-                <h5>3 Years</h5>
-                <h3><a href="courses-details.html">Civil Engeering</a></h3>
-              </div>
-            </div>
-            <div className="box-courses">
-              <a href="courses-details.html"> <img src="img/featured-courses/courses-img3.png" alt="courses-img1" /></a>
-              <div className="text">
-                <h5>3 Years</h5>
-                <h3><a href="courses-details.html">Civil Engeering</a></h3>
-              </div>
-            </div>
-            <div className="box-courses">
-              <a href="courses-details.html"> <img src="img/featured-courses/courses-img4.png" alt="courses-img1" /></a>
-              <div className="text">
-                <h5>3 Years</h5>
-                <h3><a href="courses-details.html">Civil Engeering</a></h3>
-              </div>
-            </div>
-            <div className="box-courses">
-              <a href="courses-details.html"><img src="img/featured-courses/courses-img5.png" alt="courses-img1" /></a>
-              <div className="text">
-                <h5>3 Years</h5>
-                <h3><a href="courses-details.html">Civil Engeering</a></h3>
-              </div>
-            </div>
-            <div className="box-courses">
-              <a href="courses-details.html"><img src="img/featured-courses/courses-img1.png" alt="courses-img1" /></a>
-              <div className="text">
-                <h5>3 Years</h5>
-                <h3><a href="courses-details.html">Civil Engeering</a></h3>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  {/* featured-courses-area-end */}
   {/* eventes-area */}          
   <section id="eventes" className="eventes-area fix pt-120 pb-120" style={{backgroundImage: 'url(img/bg/event-bg-aliments.png)', backgroundRepeat: 'no-repeat', backgroundPosition: 'center'}}>
     <div className="container">
