@@ -1,3 +1,5 @@
+import { NavLink } from "react-router-dom";
+
 function Home() {
     return (
 
@@ -27,12 +29,12 @@ function Home() {
               <div className="slider-content s-slider-content mt-200">
                 <h2 data-animation="fadeInUp" data-delay=".4s">t h e m e l o c k . c o m </h2>
                 <p data-animation="fadeInUp" data-delay=".6s">Cras faucibus ornare ipsum, non luctus leo imperdiet sit amet. Praesent egestas orci eu risus iaculis luctus. Phasellus maximus orci metus.</p>
-                <div className="subricbe" data-animation="fadeInDown" data-delay=".4s">
-                  <form action="news-mail.php" method="post" className="contact-form ">
+                <div className="subricbe contact-form" data-animation="fadeInDown" data-delay=".4s">
+                  <form className="contact-form ">
                     <label><i className="icon fal fa-envelope" /> Email Address</label>
                     <input type="text" id="email2" name="email2" className="header-input" placeholder="Your Email Address..." required />
-                    <button className="btn header-btn"> Subscribe Now </button>
                   </form>
+                  <button className="btn header-btn"><NavLink to="/Signup"> Sign Up</NavLink> </button>
                 </div>
               </div>
             </div>
