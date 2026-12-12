@@ -26,7 +26,7 @@ function App() {
           <Routes>
             <Route path='' element={<Home/>}/>
             <Route path='/Courses' element={<Courses/>}/>
-            <Route path='/Signup' element={<Signup/>}/>
+            <Route path='/Signup/:role' element={<Signup/>}/>
           </Routes>
         <Footer />
       </BrowserRouter>

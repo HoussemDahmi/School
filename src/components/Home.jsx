@@ -1,6 +1,14 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
 
 function Home() {
+
+  const [email, setEmail] = useState("");
+  const [openMenu, setOpenMenu] = useState(false);
+//  const navigate = useNavigate();
+
+
+
     return (
 
 <main>
@@ -32,9 +40,25 @@ function Home() {
                 <div className="subricbe contact-form" data-animation="fadeInDown" data-delay=".4s">
                   <form className="contact-form ">
                     <label><i className="icon fal fa-envelope" /> Email Address</label>
-                    <input type="text" id="email2" name="email2" className="header-input" placeholder="Your Email Address..." required />
+                    <input onChange={(e) => setEmail(e.target.value)} value={email} type="text" id="email2" name="email2" className="header-input" placeholder="Your Email Address..." required />
                   </form>
-                  <button className="btn header-btn"><NavLink to="/Signup"> Sign Up</NavLink> </button>
+                  {/* <div className="dropdown signup-dropdown"> */}
+                  <button onClick={() => setOpenMenu(!openMenu)} type="button" className="btn header-btn dropdown-toggle"> Sign Up</button>
+                    <div  className={`dropdown-menu dropdown-menu-right ${openMenu ? "show" : ""}`}>
+                    <NavLink className="dropdown-item" onClick={() => setOpenMenu(false)}
+                            to={`/signup/teacher${email ? `?email=${encodeURIComponent(email)}` : ""}`}>
+                      As a teacher
+                    </NavLink>
+                    <NavLink className="dropdown-item" onClick={() => setOpenMenu(false)}
+                            to={`/signup/parent${email ? `?email=${encodeURIComponent(email)}` : ""}`}>
+                      As a parent
+                    </NavLink>
+                    <NavLink className="dropdown-item" onClick={() => setOpenMenu(false)}
+                            to={`/signup/student${email ? `?email=${encodeURIComponent(email)}` : ""}`}>
+                      As a student
+                    </NavLink>                    
+                    {/* </div> */}
+                  </div>
                 </div>
               </div>
             </div>

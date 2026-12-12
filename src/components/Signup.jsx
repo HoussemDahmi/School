@@ -1,4 +1,57 @@
+import { useState } from "react";
+import { useParams, useSearchParams } from "react-router-dom";
+
 function Signup() {
+
+  const {role} = useParams();
+  const [searchParams] = useSearchParams();
+
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: searchParams.get("email") || "",
+    phone: "",
+    address: "",
+    password: "",
+    file: "",
+    childPhone: ""
+  });
+
+  const [cv, setCv] = useState(null);
+  const [picture, setPicture] = useState(null);
+
+  function handleChange(e) {
+    setFormData({...formData, [e.target.name]: e.target.value});
+  }
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const body= new FormData();
+    body.append("firstName", formData.firstName);
+    body.append("lastName", formData.lastName);
+    body.append("email", formData.email);
+    body.append("phone", formData.phone);
+    body.append("address", formData.firstName);
+    body.append("password", formData.firstName);
+
+    if (role == "teacher") {
+      body.append("field", formData.field);
+      body.append("cv", cv);
+    }
+    if (role == "parent") {
+      body.append("childPhone", formData.childPhone);
+      body.append("cv", cv);
+    }
+    if (role == "student") {
+      body.append("profilePicture", picture);
+    }
+
+  }
+  if (role !== "teacher" && role !== "parent" && role !== "student") {
+    return <h2 className="text-center pt-120 pb-120">Page not found</h2>;
+  }
+  
+
     return (
        
 <main>
@@ -59,39 +112,74 @@ function Signup() {
             <div className="row">
               <div className="col-lg-12">
                 <div className="contact-field p-relative c-name mb-20">                                    
-                  <input type="text" id="firstn" name="firstn" placeholder="First Name" required />
+                  <input type="text" id="firstn" name="firstn" value={formData.firstName} placeholder="First Name" required />
                 </div>                               
               </div>
               <div className="col-lg-12">                               
                 <div className="contact-field p-relative c-email mb-20">                                    
-                  <input type="text" id="lastn" name="lastn" placeholder="Last Name" required />
+                  <input type="text" id="lastn" name="lastn" value={formData.lastName} placeholder="Last Name" required />
                 </div>                                
               </div>
               <div className="col-lg-12">                               
                 <div className="contact-field p-relative c-subject mb-20">                                   
-                  <input type="text" id="email" name="email" placeholder="Eamil" required />
+                  <input type="email" id="email" name="email" value={formData.email} placeholder="Email" required />
                 </div>
               </div>		
               <div className="col-lg-12">                               
                 <div className="contact-field p-relative c-subject mb-20">                                   
-                  <input type="text" id="phone" name="phone" placeholder="Phone No." required />
+                  <input type="tel" id="phone" name="phone" value={formData.phone} placeholder="Phone No." required />
                 </div>
               </div>	
               <div className="col-lg-12">                               
-                <div className="contact-field p-relative c-option mb-20">                                   
-                  <select name="services" id="sr">
-                    <option value="sports-massage">Sports Massage</option>
-                    <option value="hot-stone-message">Hot Stone Message</option>
-                    <option value="facil-therophy">Facil &amp; Therophy</option>
-                  </select>
+                <div className="contact-field p-relative c-subject mb-20">                                   
+                  <input type="text" name="address" value={formData.address} placeholder="Address" required />
+                </div>
+              </div>
+
+              {role == "student" && (
+                <>
+                  <div className="col-lg-12">                               
+                    <div className="contact-field p-relative c-subject mb-20">  
+                      <label>Profile picture</label>           
+                      <input onChange={(e) => setPicture(e.target.files[0])} type="file" accept="image/*" name="field" placeholder="Profile picture" required />
+                    </div>
+                  </div>
+
+                </>
+              )}	
+              {role == "teacher" && (
+                <>
+                  <div className="col-lg-12">                               
+                    <div className="contact-field p-relative c-subject mb-20">  
+                      <label>Attach CV (.pdf)</label>           
+                      <input onChange={(e) => setCv(e.target.files[0])} type="file"  accept="application/pdf" name="field" placeholder="Attach CV (.pdf)" required />
+                    </div>
+                  </div>
+
+                </>
+              )}	
+              {role == "parent" && (
+                <>
+                  <div className="col-lg-12">                               
+                    <div className="contact-field p-relative c-subject mb-20">  
+                      <input  onChange={handleChange} type="tel" accept="image/*" value= {formData.childPhone} name="field" placeholder="Your Child's number" required />
+                    </div>
+                  </div>
+
+                </>
+              )}
+
+              <div className="col-lg-12">                               
+                <div className="contact-field p-relative c-subject mb-20">                                   
+                  <input type="password" name="password" value={formData.password} placeholder="Password" required />
                 </div>
               </div>
               <div className="col-lg-12">
-                <div className="contact-field p-relative c-message mb-45">                                  
+                {/* <div className="contact-field p-relative c-message mb-45">                                  
                   <textarea name="message" id="message" cols={30} rows={10} placeholder="Write comments" defaultValue={""} />
-                </div>
-                <div className="slider-btn">                                          
-                  <button className="btn ss-btn" data-animation="fadeInRight" data-delay=".8s">Submint Now</button>				
+                </div> */}
+                <div className="slider-btn text-center">                                          
+                  <button className="btn ss-btn text-center" data-animation="fadeInRight" data-delay=".8s">Sign Up</button>				
                 </div>                             
               </div>
             </div>

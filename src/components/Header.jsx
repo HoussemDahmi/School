@@ -9,7 +9,7 @@ function Header(){
                     <div className="row align-items-center">
                     <div className="col-xl-2 col-lg-2">
                         <div className="logo">
-                        <NavLink href="index.html"><img src="img/logo/logo.png" alt="logo" /></NavLink>
+                            <NavLink to="/"><img src="img/logo/logo.png" alt="logo" /></NavLink>
                         </div>
                     </div>
                     <div className="col-xl-8 col-lg-8">
@@ -42,7 +42,7 @@ function Header(){
                                 <li><NavLink to="blog-details.html">News Details</NavLink></li>
                                 </ul>
                             </li>
-                            <li><NavLink to="contact.html">Contact</NavLink></li>                                               
+                            <li><NavLink to="/Login">Log in</NavLink></li>                                               
                             </ul>
                         </nav>
                         </div>
