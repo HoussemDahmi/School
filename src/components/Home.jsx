@@ -35,7 +35,7 @@ function Home() {
           <div className="row justify-content-center pt-50  pb-150">
             <div className="col-lg-7">
               <div className="slider-content s-slider-content mt-200">
-                <h2 data-animation="fadeInUp" data-delay=".4s">t h e m e l o c k . c o m </h2>
+                <h2 data-animation="fadeInUp" data-delay=".4s">Start Learning With Us Now!</h2>
                 <p data-animation="fadeInUp" data-delay=".6s">Cras faucibus ornare ipsum, non luctus leo imperdiet sit amet. Praesent egestas orci eu risus iaculis luctus. Phasellus maximus orci metus.</p>
                 <div className="subricbe contact-form" data-animation="fadeInDown" data-delay=".4s">
                   <form className="contact-form ">

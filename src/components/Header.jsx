@@ -32,8 +32,8 @@ function Header(){
                                 <li><NavLink to="team.html">Team</NavLink></li>
                                 <li><NavLink to="faq.html">Faq</NavLink></li>
                                 <li><NavLink to="shop.html">Shop</NavLink></li>
-                                <li><NavLink to="shop-details.html">Shop Details</NavLink>
-                                </li></ul>
+                                <li><NavLink to="shop-details.html">Shop Details</NavLink></li>
+                                </ul>
                             </li>
                             <li className="sub"> 
                                 <NavLink to="blog.html">News</NavLink>
@@ -42,7 +42,7 @@ function Header(){
                                 <li><NavLink to="blog-details.html">News Details</NavLink></li>
                                 </ul>
                             </li>
-                            <li><NavLink to="/Login">Log in</NavLink></li>                                               
+                            <li><NavLink to="/Login" style={{backgroundColor: "#fe8366", padding: "3px 4px", borderRadius: "8px"}}>Log in</NavLink></li>                                               
                             </ul>
                         </nav>
                         </div>
