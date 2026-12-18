@@ -1,57 +1,98 @@
-import { useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
+import { useForm } from "react-hook-form"
+import { yupResolver } from "@hookform/resolvers/yup"
+import * as yup from "yup"
+
+const phoneRule = yup.string()
+  .required("Phone number is required")
+  .matches(/^[0-9+\s-]{8,15}$/, "Enter a valid phone number");
+
+const commonRules = {
+  firstName: yup.string().required("First name is required"),
+  lastName:  yup.string().required("Last name is required"),
+  email:     yup.string().required("Email is required").email("Enter a valid email"),
+  phone:     phoneRule,
+  address:   yup.string().required("Address is required"),
+  password:  yup.string().required("Password is required").min(8, "Password must be at least 8 characters"),
+};
+
+function getSchema(role) {
+  if (role === "teacher") {
+    return yup.object({
+      ...commonRules,
+      field: yup.string().required("Field choose a field of teaching").oneOf(teachingFields, "Please choose a field from the list"),
+      cv: yup.mixed()
+        .test("required", "Please attach your CV", (files) => files && files.length > 0)
+        .test("pdf", "CV must be a PDF file", (files) => files && files[0]?.type === "application/pdf"),
+    });
+  }
+  if (role === "parent") {
+    return yup.object({
+      ...commonRules,
+      childPhone: phoneRule,
+    });
+  }
+  // student
+  return yup.object({
+    ...commonRules,
+    profilePicture: yup.mixed()
+      .test("required", "Please add a profile picture", (files) => files && files.length > 0),
+  });
+}
+
+const teachingFields = [
+  "Mathematics",
+  "Physics/Chemistry",
+  "Computer Science",
+  "Languages",
+  "History/Geography",
+  "Economics",
+  "Physical Education",
+];
 
 function Signup() {
+    const {role} = useParams();
+    const [searchParams] = useSearchParams();
 
-  const {role} = useParams();
-  const [searchParams] = useSearchParams();
-
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: searchParams.get("email") || "",
-    phone: "",
-    address: "",
-    password: "",
-    file: "",
-    childPhone: ""
+    const {
+    register,
+    handleSubmit,
+  } = useForm({
+    resolver: yupResolver(getSchema(role)),
+    shouldUseNativeValidation: true,
+    defaultValues: { email: searchParams.get("email") || "" },
   });
 
-  const [cv, setCv] = useState(null);
-  const [picture, setPicture] = useState(null);
-
-  function handleChange(e) {
-    setFormData({...formData, [e.target.name]: e.target.value});
-  }
-  function handleSubmit(e) {
-    e.preventDefault();
-
-    const body= new FormData();
-    body.append("firstName", formData.firstName);
-    body.append("lastName", formData.lastName);
-    body.append("email", formData.email);
-    body.append("phone", formData.phone);
-    body.append("address", formData.firstName);
-    body.append("password", formData.firstName);
+  function onSubmit(data){
+    const body = new FormData();
+    body.append("role", role);
+    body.append("firstName", data.firstName);
+    body.append("lastName", data.lastName);
+    body.append("email", data.email);
+    body.append("phone", data.phone);
+    body.append("address", data.address);
+    body.append("password", data.password);
 
     if (role == "teacher") {
-      body.append("field", formData.field);
-      body.append("cv", cv);
+      body.append("field", data.field);
+      body.append("cv", data.cv[0]);
     }
+    
     if (role == "parent") {
-      body.append("childPhone", formData.childPhone);
-      body.append("cv", cv);
+      body.append("childPhone", data.childPhone);
     }
+
     if (role == "student") {
-      body.append("profilePicture", picture);
+      body.append("profilePicture", data.profilePicture[0]);
     }
 
-  }
-  if (role !== "teacher" && role !== "parent" && role !== "student") {
-    return <h2 className="text-center pt-120 pb-120">Page not found</h2>;
-  }
-  
+    console.log("push to db for role: ", role, data);
 
+  }; 
+    if (role !== "teacher" && role !== "parent" && role !== "student") {
+      return <h2 className="text-center pt-120 pb-120">Page not found</h2>;
+    }
+    
     return (
        
             <main>
@@ -108,31 +149,31 @@ function Signup() {
                   </div>
                   <div className="row justify-content-center">
                     <div className="col-lg-7">
-                      <form action="mail.php" method="post" className="contact-form ">
+                      <form onSubmit={handleSubmit(onSubmit)} className="contact-form ">
                         <div className="row">
                           <div className="col-lg-12">
                             <div className="contact-field p-relative c-name mb-20">                                    
-                              <input type="text" id="firstn" name="firstn" value={formData.firstName} placeholder="First Name" required />
+                              <input type="text" id="firstn" name="firstn" {...register("firstName")} placeholder="First Name" />
                             </div>                               
                           </div>
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-email mb-20">                                    
-                              <input type="text" id="lastn" name="lastn" value={formData.lastName} placeholder="Last Name" required />
+                              <input type="text" id="lastn" name="lastn" {...register("lastName")}  placeholder="Last Name" />
                             </div>                                
                           </div>
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-subject mb-20">                                   
-                              <input type="email" id="email" name="email" value={formData.email} placeholder="Email" required />
+                              <input type="email" id="email" name="email" {...register("email")} placeholder="Email" />
                             </div>
                           </div>		
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-subject mb-20">                                   
-                              <input type="tel" id="phone" name="phone" value={formData.phone} placeholder="Phone No." required />
+                              <input type="tel" id="phone" name="phone" {...register("phone")} placeholder="Phone No." />
                             </div>
                           </div>	
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-subject mb-20">                                   
-                              <input type="text" name="address" value={formData.address} placeholder="Address" required />
+                              <input type="text" name="address" {...register("address")} placeholder="Address" />
                             </div>
                           </div>
 
@@ -141,7 +182,7 @@ function Signup() {
                               <div className="col-lg-12">                               
                                 <div className="contact-field p-relative c-subject mb-20">  
                                   <label>Profile picture</label>           
-                                  <input onChange={(e) => setPicture(e.target.files[0])} type="file" accept="image/*" name="field" placeholder="Profile picture" required />
+                                  <input type="file" accept="image/*" name="field" placeholder="Profile picture" />
                                 </div>
                               </div>
 
@@ -149,10 +190,20 @@ function Signup() {
                           )}	
                           {role == "teacher" && (
                             <>
+                              <div className="col-lg-12">
+                                <div className="contact-field p-relative c-subject mb-20">
+                                  <select {...register("field")} defaultValue="" >
+                                    <option value="">Choose your field of teaching</option>
+                                    {teachingFields.map((f) => (
+                                      <option key={f} value={f}>{f}</option>
+                                    ))};
+                                  </select>
+                                </div>
+                              </div>
                               <div className="col-lg-12">                               
                                 <div className="contact-field p-relative c-subject mb-20">  
                                   <label>Attach CV (.pdf)</label>           
-                                  <input onChange={(e) => setCv(e.target.files[0])} type="file"  accept="application/pdf" name="field" placeholder="Attach CV (.pdf)" required />
+                                  <input type="file"  accept="application/pdf" name="field" {...register("cv")} placeholder="Attach CV (.pdf)" />
                                 </div>
                               </div>
 
@@ -162,7 +213,7 @@ function Signup() {
                             <>
                               <div className="col-lg-12">                               
                                 <div className="contact-field p-relative c-subject mb-20">  
-                                  <input  onChange={handleChange} type="tel" accept="image/*" value= {formData.childPhone} name="field" placeholder="Your Child's number" required />
+                                  <input type="tel" accept="image/*" name="field" {...register("childPhone")} placeholder="Your Child's number" />
                                 </div>
                               </div>
 
@@ -171,7 +222,7 @@ function Signup() {
 
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-subject mb-20">                                   
-                              <input type="password" name="password" value={formData.password} placeholder="Password" required />
+                              <input type="password" name="password" {...register("password")} placeholder="Password" />
                             </div>
                           </div>
                           <div className="col-lg-12">
@@ -179,7 +230,7 @@ function Signup() {
                               <textarea name="message" id="message" cols={30} rows={10} placeholder="Write comments" defaultValue={""} />
                             </div> */}
                             <div className="slider-btn" style={{"textAlign": "center","display": "block"}}>                                          
-                              <button className="btn ss-btn text-center" data-animation="fadeInRight" data-delay=".8s">Sign Up</button>				
+                              <button className="btn ss-btn text-center" data-animation="fadeInRight" data-delay=".8s" type="submit">Sign Up</button>				
                             </div>                             
                           </div>
                         </div>
