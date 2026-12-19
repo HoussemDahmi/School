@@ -2,6 +2,7 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
 import * as yup from "yup"
+import axios from "axios";
 
 const phoneRule = yup.string()
   .required("Phone number is required")
@@ -86,7 +87,8 @@ function Signup() {
       body.append("profilePicture", data.profilePicture[0]);
     }
 
-    console.log("push to db for role: ", role, data);
+    //console.log("push to db for role: ", role, data);
+    axios.post('http://localhost:3000/signup/:role', body).then((res)=> console.log(res.data));
 
   }; 
     if (role !== "teacher" && role !== "parent" && role !== "student") {

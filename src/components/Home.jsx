@@ -1,12 +1,28 @@
-import { useState } from "react";
+import { useState,useRef } from "react";
 import { NavLink } from "react-router-dom";
+import * as yup from "yup";
+
+const emailSchema = yup.string()
+  .required("Please enter your email")
+  .email("Enter a valid email address");
 
 function Home() {
 
   const [email, setEmail] = useState("");
   const [openMenu, setOpenMenu] = useState(false);
 //  const navigate = useNavigate();
-
+  const inputRef = useRef(null);
+  function checkEmail(e) {
+    try {
+      emailSchema.validateSync(email);
+      setOpenMenu(false);
+    } catch (err) {
+      e.preventDefault();
+      setOpenMenu(false);
+      inputRef.current.setCustomValidity(err.message);
+      inputRef.current.reportValidity();
+    }
+  }
 
 
     return (
@@ -40,20 +56,20 @@ function Home() {
                 <div className="subricbe contact-form" data-animation="fadeInDown" data-delay=".4s">
                   <form className="contact-form ">
                     <label><i className="icon fal fa-envelope" /> Email Address</label>
-                    <input onChange={(e) => setEmail(e.target.value)} value={email} type="text" id="email2" name="email2" className="header-input" placeholder="Your Email Address..." required />
+                    <input ref={inputRef} onChange={(e) => {setEmail(e.target.value); e.target.setCustomValidity("");}} value={email} type="email" id="email2" name="email2" className="header-input" placeholder="Your Email Address..." required />
                   </form>
                   {/* <div className="dropdown signup-dropdown"> */}
                   <button onClick={() => setOpenMenu(!openMenu)} type="button" className="btn header-btn dropdown-toggle"> Sign Up</button>
                     <div  className={`dropdown-menu dropdown-menu-right ${openMenu ? "show" : ""}`}>
-                    <NavLink className="dropdown-item" onClick={() => setOpenMenu(false)}
+                    <NavLink className="dropdown-item" onClick={checkEmail}
                             to={`/signup/teacher${email ? `?email=${encodeURIComponent(email)}` : ""}`}>
                       As a teacher
                     </NavLink>
-                    <NavLink className="dropdown-item" onClick={() => setOpenMenu(false)}
+                    <NavLink className="dropdown-item" onClick={checkEmail}
                             to={`/signup/parent${email ? `?email=${encodeURIComponent(email)}` : ""}`}>
                       As a parent
                     </NavLink>
-                    <NavLink className="dropdown-item" onClick={() => setOpenMenu(false)}
+                    <NavLink className="dropdown-item" onClick={checkEmail}
                             to={`/signup/student${email ? `?email=${encodeURIComponent(email)}` : ""}`}>
                       As a student
                     </NavLink>                    
