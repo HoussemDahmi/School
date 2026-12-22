@@ -88,7 +88,7 @@ function Signup() {
     }
 
     //console.log("push to db for role: ", role, data);
-    axios.post('http://localhost:3000/signup/:role', body).then((res)=> console.log(res.data));
+    axios.post(`http://localhost:3000/signup/${role}`, body).then((res)=> console.log(res.data));
 
   }; 
     if (role !== "teacher" && role !== "parent" && role !== "student") {
@@ -184,7 +184,7 @@ function Signup() {
                               <div className="col-lg-12">                               
                                 <div className="contact-field p-relative c-subject mb-20">  
                                   <label>Profile picture</label>           
-                                  <input type="file" accept="image/*" name="field" placeholder="Profile picture" />
+                                  <input type="file" accept="image/*" name="field" {...register("profilePicture")} placeholder="Profile picture" />
                                 </div>
                               </div>
 
