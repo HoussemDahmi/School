@@ -3,11 +3,11 @@
 "use strict";
 
 // One Page Nav
-var top_offset = $('.header-area').height() - 100;
-$('.main-menu nav ul').onePageNav({
-	currentClass: 'active',
-	scrollOffset: top_offset,
-});
+// var top_offset = $('.header-area').height() - 100;
+// $('.main-menu nav ul').onePageNav({
+// 	currentClass: 'active',
+// 	scrollOffset: top_offset,
+// });
 
 // skill
 $(".skill-per").each(function() {

@@ -1,4 +1,4 @@
-import { useParams, useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams, navigate } from "react-router-dom";
 import { useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
 import * as yup from "yup"
@@ -88,9 +88,12 @@ function Signup() {
     }
 
     //console.log("push to db for role: ", role, data);
-    axios.post(`http://localhost:3000/signup/${role}`, body).then((res)=> console.log(res.data));
-
-  }; 
+    axios.post(`http://localhost:3000/signup/${role}`, body).then((res)=> {
+      localStorage.setItem("userId", res.data.id);
+      localStorage.setItem("role", res.data.role);
+      navigate(`/${res.data.role}/${res.data.id}`)
+    });
+  }
     if (role !== "teacher" && role !== "parent" && role !== "student") {
       return <h2 className="text-center pt-120 pb-120">Page not found</h2>;
     }
