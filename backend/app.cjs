@@ -42,9 +42,9 @@ app.post("/signup/:role", upload.fields([{name: "cv", maxCount:1}, {name:"profil
             phone: req.body.phone,
             role: role,
             address: req.body.address,
-            password: req.body.password,
+            password: hashedPassword,
             field: req.body.field,
-            cv: req.body.cv,
+            cv: req?.files?.cv?.[0]?.path,
             childPhone:req.body.childPhone,
             profilePicture:req.files?.profilePicture?.[0]?.path, 
         })
