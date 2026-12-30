@@ -1,9 +1,44 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+import axios from "axios";
+import { useForm } from "react-hook-form";
+
+const schema = yup.object({identifier: yup.string()
+                                          .required("Enter your email or phone number")
+                                          .test("email-or-phone", "Enter a valid email or phone number", (value) => /^\S+@\S+\.\S+$/.test(value) || /^[0-9+\s-]{8,15}$/.test(value)),
+                                          password: yup.string().required("Enter your password"),
+                          });
 
 function Login() {
 
-    const [openMenu, setOpenMenu] = useState(false);
+  const navigate= useNavigate();
+  const [err, setErr] = useState("");
+  const {register, handleSubmit} = useForm({
+    resolver:yupResolver(schema),
+    shouldUseNativeValidation: true,
+});
+
+  function onSubmit(data) {
+    setErr("");
+    axios.post("http://localhost:3000/users/login",data).then((res) => {
+      localStorage.setItem("userId", res.data.id);
+      localStorage.setItem("role", res.data.role);
+
+      if (res.data.role === "admin") {
+        navigate("/admin");
+      } else {
+        navigate(`/${res.data.role}/${res.data.id}`);
+      }
+    })
+    .catch((err) => {
+      setErr("Login failed, please try again.\n", err.response.data.message);
+    });
+  }
+
+
+  const [openMenu, setOpenMenu] = useState(false);
 
     return (
             <main>
@@ -23,7 +58,7 @@ function Login() {
               </div>
               {/* /search-popup */}
               {/* breadcrumb-area */}
-              <section className="breadcrumb-area d-flex align-items-center" style={{backgroundImage: 'url(img/testimonial/test-bg.png)'}}>
+              <section className="breadcrumb-area d-flex align-items-center" style={{backgroundImage: 'url(/img/testimonial/test-bg.png)'}}>
                 <div className="container">
                   <div className="row align-items-center">
                     <div className="col-xl-12 col-lg-12">
@@ -60,17 +95,17 @@ function Login() {
                   </div>
                   <div className="row justify-content-center">
                     <div className="col-lg-7">
-                      <form action="mail.php" method="post" className="contact-form ">
+                      <form className="contact-form" onSubmit={handleSubmit(onSubmit)}>
                         <div className="row">
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-subject mb-20">                                   
-                              <input type="tel" id="phone" name="phone" placeholder="Phone No." required />
+                              <input type="tel" id="phone" name="phone" placeholder="Phone or Email" required {...register("identifier")}/>
                             </div>
                           </div>		
 
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-subject mb-20">                                   
-                              <input type="password" name="password" value="" placeholder="Password" required />
+                              <input type="password" name="password" placeholder="Password" required {...register("password")}/>
                             </div>
                           </div>
                           <div className="col-lg-12">
@@ -78,7 +113,7 @@ function Login() {
                               <textarea name="message" id="message" cols={30} rows={10} placeholder="Write comments" defaultValue={""} />
                             </div> */}
                             <div className="slider-btn text-center" style={{"textAlign": "center", "display": "block"}}>                                          
-                              <button className="btn ss-btn text-center" data-animation="fadeInRight" data-delay=".8s">Sign Up</button>				
+                              <button className="btn ss-btn text-center" data-animation="fadeInRight" data-delay=".8s">Sign In</button>				
                             </div>                             
                           </div>
                         </div>
@@ -87,10 +122,10 @@ function Login() {
                       <div className="text-center">
                         New to Educato?{" "}
                         <div className="dropdown d-inline-block">
-                            <a href="#" className="dropdown-toggle"
+                            <NavLink to="/" className="dropdown-toggle"
                             onClick={(e) => { e.preventDefault(); setOpenMenu(!openMenu); }}>
                             Create an account
-                            </a>
+                            </NavLink>
                             <div className={`dropdown-menu ${openMenu ? "show" : ""}`}>
                             <NavLink className="dropdown-item" to="/signup/student" onClick={() => setOpenMenu(false)}>As a student</NavLink>
                             <NavLink className="dropdown-item" to="/signup/parent"  onClick={() => setOpenMenu(false)}>As a parent</NavLink>

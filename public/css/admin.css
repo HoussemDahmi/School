@@ -1,0 +1,245 @@
+/* ===== Admin dashboard - uses the template colors ===== */
+/* orange #fe8366, navy #010f2e */
+
+.admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background: #f6f7fb;
+}
+
+/* ---------- sidebar ---------- */
+.admin-sidebar {
+  width: 260px;
+  background: #010f2e;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1001;
+  transition: transform 0.3s;
+}
+.admin-logo {
+  padding: 30px 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.admin-logo img { max-width: 150px; }
+
+.admin-menu {
+  list-style: none;
+  padding: 20px 15px;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+.admin-menu li button,
+.admin-sidebar-footer a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 15px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: #c8cbd6;
+  border-radius: 10px;
+  margin-bottom: 5px;
+  font-weight: 500;
+  font-size: 15px;
+  transition: 0.2s;
+}
+.admin-menu li button:focus { outline: none; }
+.admin-menu li button i,
+.admin-sidebar-footer a i { width: 20px; text-align: center; }
+.admin-menu li button:hover,
+.admin-sidebar-footer a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+.admin-menu li button.active {
+  background: #fe8366;
+  color: #fff;
+}
+.admin-menu-count {
+  margin-left: auto;
+  background: #fff;
+  color: #fe8366;
+  border-radius: 20px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.admin-sidebar-footer {
+  padding: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- main area ---------- */
+.admin-main {
+  flex: 1;
+  margin-left: 260px;
+  min-width: 0;
+}
+.admin-topbar {
+  background: #fff;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  box-shadow: 0 2px 15px rgba(1, 15, 46, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.admin-topbar h4 { color: #010f2e; }
+.admin-toggle {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #010f2e;
+  margin-right: 15px;
+  cursor: pointer;
+}
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #010f2e;
+  font-weight: 500;
+}
+.admin-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fe8366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+.admin-content { padding: 30px; }
+
+/* ---------- cards ---------- */
+.admin-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 5px 25px rgba(1, 15, 46, 0.05);
+  margin-bottom: 30px;
+}
+.admin-card-title {
+  font-size: 18px;
+  color: #010f2e;
+  margin-bottom: 20px;
+}
+
+/* stat boxes */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.stat-icon.orange { background: #fff1ed; color: #fe8366; }
+.stat-icon.blue   { background: #e8f1ff; color: #2d6cdf; }
+.stat-icon.purple { background: #f0ebff; color: #6c4ce0; }
+.stat-icon.yellow { background: #fff7e0; color: #c98a00; }
+.stat-card h3 {
+  font-size: 30px;
+  margin: 0;
+  color: #010f2e;
+}
+.stat-card span { color: #777; font-size: 14px; }
+
+/* ---------- tables ---------- */
+.admin-table { margin-bottom: 0; }
+.admin-table th {
+  color: #777;
+  font-weight: 500;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-top: none;
+}
+.admin-table td {
+  vertical-align: middle;
+  color: #010f2e;
+}
+.admin-table img.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ---------- badges ---------- */
+.admin-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.role-student { background: #e8f1ff; color: #2d6cdf; }
+.role-parent  { background: #f0ebff; color: #6c4ce0; }
+.role-teacher { background: #fff1ed; color: #fe8366; }
+.status-pending  { background: #fff7e0; color: #c98a00; }
+.status-active   { background: #e6f7ef; color: #1e9e61; }
+.status-rejected { background: #fdecec; color: #d64545; }
+
+/* ---------- inputs and buttons ---------- */
+.admin-search {
+  border: 1px solid #e5e7ee;
+  border-radius: 10px;
+  padding: 10px 15px;
+  width: 100%;
+  max-width: 300px;
+}
+.admin-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.admin-btn:hover { opacity: 0.85; }
+.admin-btn-approve { background: #1e9e61; color: #fff; }
+.admin-btn-reject  { background: #fdecec; color: #d64545; }
+
+.admin-empty {
+  text-align: center;
+  padding: 40px 0;
+  color: #999;
+}
+
+/* ---------- phones and tablets ---------- */
+.admin-overlay {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(1, 15, 46, 0.5);
+  z-index: 1000;
+}
+@media (max-width: 991px) {
+  .admin-sidebar { transform: translateX(-100%); }
+  .admin-sidebar.open { transform: translateX(0); }
+  .admin-main { margin-left: 0; }
+  .admin-topbar { padding: 0 15px; }
+  .admin-content { padding: 20px 15px; }
+}

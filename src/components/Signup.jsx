@@ -1,4 +1,4 @@
-import { useParams, useSearchParams, navigate } from "react-router-dom";
+import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
 import * as yup from "yup"
@@ -7,7 +7,6 @@ import axios from "axios";
 const phoneRule = yup.string()
   .required("Phone number is required")
   .matches(/^[0-9+\s-]{8,15}$/, "Enter a valid phone number");
-
 const commonRules = {
   firstName: yup.string().required("First name is required"),
   lastName:  yup.string().required("Last name is required"),
@@ -54,6 +53,7 @@ const teachingFields = [
 function Signup() {
     const {role} = useParams();
     const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
 
     const {
     register,
@@ -66,8 +66,8 @@ function Signup() {
 
   function onSubmit(data){
     const body = new FormData();
-    body.append("role", role);
-    body.append("firstName", data.firstName);
+    //body.append("role", role); // taken from url so not needed anymore.
+      body.append("firstName", data.firstName);
     body.append("lastName", data.lastName);
     body.append("email", data.email);
     body.append("phone", data.phone);
@@ -88,12 +88,15 @@ function Signup() {
     }
 
     //console.log("push to db for role: ", role, data);
-    axios.post(`http://localhost:3000/signup/${role}`, body).then((res)=> {
+    axios.post(`http://localhost:3000/users/signup/${role}`, body).then((res)=> {
       localStorage.setItem("userId", res.data.id);
       localStorage.setItem("role", res.data.role);
       navigate(`/${res.data.role}/${res.data.id}`)
-    });
-  }
+    }).catch((err) => {
+    alert(err.response?.data?.message || "Signup failed, please try again.");
+  });
+ 
+}
     if (role !== "teacher" && role !== "parent" && role !== "student") {
       return <h2 className="text-center pt-120 pb-120">Page not found</h2>;
     }
@@ -117,7 +120,7 @@ function Signup() {
               </div>
               {/* /search-popup */}
               {/* breadcrumb-area */}
-              <section className="breadcrumb-area d-flex align-items-center" style={{backgroundImage: 'url(img/testimonial/test-bg.png)'}}>
+              <section className="breadcrumb-area d-flex align-items-center" style={{backgroundImage: 'url(/img/testimonial/test-bg.png)'}}>
                 <div className="container">
                   <div className="row align-items-center">
                     <div className="col-xl-12 col-lg-12">
@@ -140,7 +143,7 @@ function Signup() {
               </section>
               {/* breadcrumb-area-end */}
               {/* services-area */}          
-              <section id="services" className="services-area pt-120 pb-90 fix" style={{backgroundImage: 'url(img/bg/blog-bg-aliments.png)', backgroundRepeat: 'no-repeat', backgroundPosition: 'center center', backgroundAttachment: 'fixed'}}>
+              <section id="services" className="services-area pt-120 pb-90 fix" style={{backgroundImage: 'url(/img/bg/blog-bg-aliments.png)', backgroundRepeat: 'no-repeat', backgroundPosition: 'center center', backgroundAttachment: 'fixed'}}>
                 <div className="container">
                   <div className="row">   
                     <div className="col-lg-12">
