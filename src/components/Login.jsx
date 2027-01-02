@@ -14,7 +14,7 @@ const schema = yup.object({identifier: yup.string()
 function Login() {
 
   const navigate= useNavigate();
-  const [err, setErr] = useState("");
+  const [error, setErr] = useState("");
   const {register, handleSubmit} = useForm({
     resolver:yupResolver(schema),
     shouldUseNativeValidation: true,
@@ -25,15 +25,11 @@ function Login() {
     axios.post("http://localhost:3000/users/login",data).then((res) => {
       localStorage.setItem("userId", res.data.id);
       localStorage.setItem("role", res.data.role);
+      navigate(`/${res.data.role}/${res.data.id}`);
 
-      if (res.data.role === "admin") {
-        navigate("/admin");
-      } else {
-        navigate(`/${res.data.role}/${res.data.id}`);
-      }
     })
     .catch((err) => {
-      setErr("Login failed, please try again.\n", err.response.data.message);
+      setErr(err.response?.data?.message || "Login failed, please try again.");    
     });
   }
 
@@ -68,7 +64,7 @@ function Login() {
                           <div className="breadcrumb-wrap">
                             <nav aria-label="breadcrumb">
                               <ol className="breadcrumb">
-                                <li className="breadcrumb-item"><a href="index.html">Home</a></li>
+                                <li className="breadcrumb-item"><NavLink to="/">Home</NavLink></li>
                                 <li className="breadcrumb-item active" aria-current="page">Sign In</li>
                               </ol>
                             </nav>
@@ -81,7 +77,7 @@ function Login() {
               </section>
               {/* breadcrumb-area-end */}
               {/* services-area */}          
-              <section id="services" className="services-area pt-120 pb-150 fix" style={{backgroundImage: 'url(img/bg/blog-bg-aliments.png)', backgroundRepeat: 'no-repeat', backgroundPosition: 'center center', backgroundAttachment: 'fixed'}}>
+              <section id="services" className="services-area pt-120 pb-150 fix" style={{backgroundImage: 'url(/img/bg/blog-bg-aliments.png)', backgroundRepeat: 'no-repeat', backgroundPosition: 'center center', backgroundAttachment: 'fixed'}}>
                 <div className="container">
                   <div className="row">   
                     <div className="col-lg-12">
@@ -97,9 +93,14 @@ function Login() {
                     <div className="col-lg-7">
                       <form className="contact-form" onSubmit={handleSubmit(onSubmit)}>
                         <div className="row">
+                          {error && (
+                                    <div className="col-lg-12">
+                                      <div className="alert alert-danger">{error}</div>
+                                    </div>
+                                    )}
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-subject mb-20">                                   
-                              <input type="tel" id="phone" name="phone" placeholder="Phone or Email" required {...register("identifier")}/>
+                              <input type="text" placeholder="Phone or Email" {...register("identifier")}/>
                             </div>
                           </div>		
 
@@ -113,12 +114,13 @@ function Login() {
                               <textarea name="message" id="message" cols={30} rows={10} placeholder="Write comments" defaultValue={""} />
                             </div> */}
                             <div className="slider-btn text-center" style={{"textAlign": "center", "display": "block"}}>                                          
-                              <button className="btn ss-btn text-center" data-animation="fadeInRight" data-delay=".8s">Sign In</button>				
+                              <button className="btn ss-btn text-center" data-animation="fadeInRight" data-delay=".8s" type="submit">Sign In</button>				
                             </div>                             
                           </div>
                         </div>
                       </form><br />
                       {/* <span style={{"textAlign": "center", "display": "block"}}>New to Educato? <NavLink to="/Signup">Create an account</NavLink></span> */}
+                      
                       <div className="text-center">
                         New to Educato?{" "}
                         <div className="dropdown d-inline-block">

@@ -37,7 +37,7 @@ function App() {
             <Route path='/Courses' element={<Courses/>}/>
             <Route path='/Signup/:role' element={<Signup/>}/>
             <Route path='/Login' element={<Login/>}/>
-            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/:id" element={<AdminDashboard />} />
           </Routes>
           {!isAdmin && <Footer />}
 

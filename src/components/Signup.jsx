@@ -1,4 +1,4 @@
-import { useParams, useSearchParams, useNavigate } from "react-router-dom";
+import { useParams, useSearchParams, useNavigate, NavLink } from "react-router-dom";
 import { useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
 import * as yup from "yup"
@@ -20,7 +20,7 @@ function getSchema(role) {
   if (role === "teacher") {
     return yup.object({
       ...commonRules,
-      field: yup.string().required("Field choose a field of teaching").oneOf(teachingFields, "Please choose a field from the list"),
+      field: yup.string().required("Choose a field of teaching").oneOf(teachingFields, "Please choose a field from the list"),
       cv: yup.mixed()
         .test("required", "Please attach your CV", (files) => files && files.length > 0)
         .test("pdf", "CV must be a PDF file", (files) => files && files[0]?.type === "application/pdf"),
@@ -66,8 +66,7 @@ function Signup() {
 
   function onSubmit(data){
     const body = new FormData();
-    //body.append("role", role); // taken from url so not needed anymore.
-      body.append("firstName", data.firstName);
+    body.append("firstName", data.firstName);
     body.append("lastName", data.lastName);
     body.append("email", data.email);
     body.append("phone", data.phone);
@@ -89,9 +88,15 @@ function Signup() {
 
     //console.log("push to db for role: ", role, data);
     axios.post(`http://localhost:3000/users/signup/${role}`, body).then((res)=> {
-      localStorage.setItem("userId", res.data.id);
-      localStorage.setItem("role", res.data.role);
-      navigate(`/${res.data.role}/${res.data.id}`)
+      if(res.data.status ===  "active"){
+
+        localStorage.setItem("userId", res.data.id);
+        localStorage.setItem("role", res.data.role);
+        navigate(`/${res.data.role}/${res.data.id}`)
+      }else{
+        alert("You can log in once an admin approves it.");
+        navigate("/login");
+      }
     }).catch((err) => {
     alert(err.response?.data?.message || "Signup failed, please try again.");
   });
@@ -130,7 +135,7 @@ function Signup() {
                           <div className="breadcrumb-wrap">
                             <nav aria-label="breadcrumb">
                               <ol className="breadcrumb">
-                                <li className="breadcrumb-item"><a href="index.html">Home</a></li>
+                                <li className="breadcrumb-item"><NavLink to="/">Home</NavLink></li>
                                 <li className="breadcrumb-item active" aria-current="page">Sign Up</li>
                               </ol>
                             </nav>
@@ -161,27 +166,27 @@ function Signup() {
                         <div className="row">
                           <div className="col-lg-12">
                             <div className="contact-field p-relative c-name mb-20">                                    
-                              <input type="text" id="firstn" name="firstn" {...register("firstName")} placeholder="First Name" />
+                              <input type="text" {...register("firstName")} placeholder="First Name" />
                             </div>                               
                           </div>
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-email mb-20">                                    
-                              <input type="text" id="lastn" name="lastn" {...register("lastName")}  placeholder="Last Name" />
+                              <input type="text" {...register("lastName")}  placeholder="Last Name" />
                             </div>                                
                           </div>
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-subject mb-20">                                   
-                              <input type="email" id="email" name="email" {...register("email")} placeholder="Email" />
+                              <input type="email" {...register("email")} placeholder="Email" />
                             </div>
                           </div>		
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-subject mb-20">                                   
-                              <input type="tel" id="phone" name="phone" {...register("phone")} placeholder="Phone No." />
+                              <input type="tel" {...register("phone")} placeholder="Phone No." />
                             </div>
                           </div>	
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-subject mb-20">                                   
-                              <input type="text" name="address" {...register("address")} placeholder="Address" />
+                              <input type="text" {...register("address")} placeholder="Address" />
                             </div>
                           </div>
 
@@ -190,7 +195,7 @@ function Signup() {
                               <div className="col-lg-12">                               
                                 <div className="contact-field p-relative c-subject mb-20">  
                                   <label>Profile picture</label>           
-                                  <input type="file" accept="image/*" name="field" {...register("profilePicture")} placeholder="Profile picture" />
+                                  <input type="file" accept="image/*" {...register("profilePicture")} placeholder="Profile picture" />
                                 </div>
                               </div>
 
@@ -204,14 +209,14 @@ function Signup() {
                                     <option value="">Choose your field of teaching</option>
                                     {teachingFields.map((f) => (
                                       <option key={f} value={f}>{f}</option>
-                                    ))};
+                                    ))}
                                   </select>
                                 </div>
                               </div>
                               <div className="col-lg-12">                               
                                 <div className="contact-field p-relative c-subject mb-20">  
                                   <label>Attach CV (.pdf)</label>           
-                                  <input type="file"  accept="application/pdf" name="field" {...register("cv")} placeholder="Attach CV (.pdf)" />
+                                  <input type="file"  accept="application/pdf" {...register("cv")} placeholder="Attach CV (.pdf)" />
                                 </div>
                               </div>
 
@@ -221,7 +226,7 @@ function Signup() {
                             <>
                               <div className="col-lg-12">                               
                                 <div className="contact-field p-relative c-subject mb-20">  
-                                  <input type="tel" accept="image/*" name="field" {...register("childPhone")} placeholder="Your Child's number" />
+                                  <input type="tel" {...register("childPhone")} placeholder="Your Child's number" />
                                 </div>
                               </div>
 
@@ -230,7 +235,7 @@ function Signup() {
 
                           <div className="col-lg-12">                               
                             <div className="contact-field p-relative c-subject mb-20">                                   
-                              <input type="password" name="password" {...register("password")} placeholder="Password" />
+                              <input type="password" {...register("password")} placeholder="Password" />
                             </div>
                           </div>
                           <div className="col-lg-12">
